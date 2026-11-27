@@ -1,0 +1,12 @@
+{
+  "detector_objects": 24031,
+  "inferred_frames": 5415,
+  "seconds": 197.22425198700148,
+  "timeline_frames": 5419,
+  "unavailable_lidar_frames": [
+    "0001000177",
+    "0001000178",
+    "0001000179",
+    "0001000180"
+  ]
+}

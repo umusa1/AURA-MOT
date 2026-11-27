@@ -1,0 +1,13 @@
+experiment=AURA-MOT nuScenes Cascade regenerated detector inputs
+scene_count=26
+scene_list=scene-0001;scene-0002;scene-0004;scene-0005;scene-0006;scene-0007;scene-0008;scene-0009;scene-0010;scene-0011;scene-0019;scene-0020;scene-0021;scene-0022;scene-0023;scene-0024;scene-0092;scene-0093;scene-0094;scene-0095;scene-0096;scene-0097;scene-0098;scene-0099;scene-0100;scene-0101
+config=cascade_mask_rcnn_x101_32x4d_fpn_1x_nuim.py
+config_sha256=1a7dd2424a47cae622cd0de1e532a63002477ec3292a0f84dd1e9f48d5e43ace
+checkpoint=cascade_mask_rcnn_x101_32x4d_fpn_1x_nuim_20200906_134611-47db31b0.pth
+checkpoint_sha256=47db31b0ca868d6c8e0835b4b36e690b253e60ad8a7044bb7a880cb3c8dcb2f3
+torch=1.13.1+cu117
+mmcv=1.7.0
+mmdet=2.28.2
+generation_script=code/scripts/generate_nuscenes_cascade_detections.py
+generation_script_sha256=2d6fc5ee59a727496b19e741cc243aa5c82167fd03f6bdf03024cd792b753b43
+historical_runner_sha256=a20f576c070bfeb108f1c71930768d62372090879c7238e072666d97675d18ec

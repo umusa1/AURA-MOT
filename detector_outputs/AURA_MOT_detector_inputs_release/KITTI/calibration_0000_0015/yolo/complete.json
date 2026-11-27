@@ -1,0 +1,117 @@
+{
+  "sequences": [
+    {
+      "detections": 523,
+      "frames": 154,
+      "input_images_sha256": "a444174c10c79e356ff8881522d4de8d1eb0fda273d64f239ded0854d998396d",
+      "seconds": 4.8047443959985685,
+      "sequence": "0000"
+    },
+    {
+      "detections": 3267,
+      "frames": 447,
+      "input_images_sha256": "0dd7b754b57f9f984e3205b179b18c61d297b1c4aae7e2e46199c3944c7193ae",
+      "seconds": 14.204273716000898,
+      "sequence": "0001"
+    },
+    {
+      "detections": 1598,
+      "frames": 233,
+      "input_images_sha256": "f47eedf294af4baba55194880f1b95383db2b2763ef0b0c58bb7ff794bd9fadc",
+      "seconds": 7.403016464999382,
+      "sequence": "0002"
+    },
+    {
+      "detections": 395,
+      "frames": 144,
+      "input_images_sha256": "6ff35c13de92d86b844aab62adde42cc0fd664462dc748cca22b0a2bd9e8492b",
+      "seconds": 4.717337527999916,
+      "sequence": "0003"
+    },
+    {
+      "detections": 1031,
+      "frames": 314,
+      "input_images_sha256": "cab8f030b8ef18a1dc015d3b4b48f329541a131409e6363e6069bceebef367c6",
+      "seconds": 10.205896710998786,
+      "sequence": "0004"
+    },
+    {
+      "detections": 1526,
+      "frames": 297,
+      "input_images_sha256": "595b0bbced1af8c70e81db9740af124d6c2c2c7790913dab54bfe4726a1f1fd8",
+      "seconds": 9.410595137997007,
+      "sequence": "0005"
+    },
+    {
+      "detections": 639,
+      "frames": 270,
+      "input_images_sha256": "554ca59f3814251dd746ab506a3e3837733fcc522cb081dedd382d6b6c4b75c7",
+      "seconds": 8.55964742300057,
+      "sequence": "0006"
+    },
+    {
+      "detections": 2720,
+      "frames": 800,
+      "input_images_sha256": "5c947e5540fd067394d1939f5f0b51e99f8893ab72cfd2c2824959420663724f",
+      "seconds": 25.75779475500167,
+      "sequence": "0007"
+    },
+    {
+      "detections": 1147,
+      "frames": 390,
+      "input_images_sha256": "ccf0dfb9d5de946e6123f39243012b3419ac683beddaeb0116cf79e161e6d186",
+      "seconds": 12.265997668997443,
+      "sequence": "0008"
+    },
+    {
+      "detections": 3514,
+      "frames": 803,
+      "input_images_sha256": "8fc330b31ccd445bb03af9d2957318f39aa09cfae635ef0ed9dd007b39740405",
+      "seconds": 26.0734976370004,
+      "sequence": "0009"
+    },
+    {
+      "detections": 706,
+      "frames": 294,
+      "input_images_sha256": "596e43bfd57a72d4d7096505415c3a6da50bf32192a3b4862cef7d1a9f966cd3",
+      "seconds": 9.605265675996634,
+      "sequence": "0010"
+    },
+    {
+      "detections": 4319,
+      "frames": 373,
+      "input_images_sha256": "cc337cf98242007df0983e035fd81580fb0ef4e01fe8e9a49bc826f65c1e8088",
+      "seconds": 12.433824616000493,
+      "sequence": "0011"
+    },
+    {
+      "detections": 237,
+      "frames": 78,
+      "input_images_sha256": "0560ef97fe4787d3fcf8fc61566ca1c5eab1e1167e0cdd9aa1ebe542c99ef99d",
+      "seconds": 2.600451145997795,
+      "sequence": "0012"
+    },
+    {
+      "detections": 1306,
+      "frames": 340,
+      "input_images_sha256": "5b1f2150902ea0dba869ac9c2caa161b8acbb80c484f003f007c6565881e90eb",
+      "seconds": 11.236228686997492,
+      "sequence": "0013"
+    },
+    {
+      "detections": 665,
+      "frames": 106,
+      "input_images_sha256": "0f0da6e7ad7b7c33b0bac4ad075dc44b02fd42bba472d9f6b6f0786f1c7dfdff",
+      "seconds": 3.447346471999481,
+      "sequence": "0014"
+    },
+    {
+      "detections": 1944,
+      "frames": 376,
+      "input_images_sha256": "352e6bd898d950b36526d4550ca471c6feeb85bab83a1fe3da9338273a3b4c23",
+      "seconds": 11.786793538001803,
+      "sequence": "0015"
+    }
+  ],
+  "total_frames": 5419
+}

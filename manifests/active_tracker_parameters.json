@@ -1,0 +1,197 @@
+{
+  "KITTI": {
+    "fixed_params": {
+      "bytetrack": {
+        "iou_high": [
+          0.3,
+          0.2
+        ],
+        "iou_low": [
+          0.15,
+          0.12
+        ],
+        "sigma_high": 0.6,
+        "sigma_low": 0.1
+      },
+      "chi2_gate": 7.815,
+      "compensate_ego": true,
+      "det_scores": [
+        0.0,
+        0.0
+      ],
+      "det_source": "centerpoint_yolo12",
+      "first_matching_method": "maha_hybrid",
+      "fusion_iou_threshold": [
+        0.3,
+        0.2
+      ],
+      "fusion_mode": "bbox",
+      "iou_3d_threshold": 0.1,
+      "is_angular": false,
+      "leftover_matching_thres": 0.3,
+      "maha_lambda": 0.6,
+      "maha_lambda_per_class": {
+        "0": 0.6,
+        "1": 0.75
+      },
+      "maha_use_bev_iou": true,
+      "max_age_2d": [
+        5,
+        12
+      ],
+      "max_ages": [
+        5,
+        12
+      ],
+      "min_hits": [
+        2,
+        3
+      ],
+      "second_matching_method": "iou",
+      "seg_scores": [
+        0.0,
+        0.0
+      ],
+      "seg_source": "yolo12_val",
+      "thresholds_per_class": {},
+      "use_hungarian": true
+    },
+    "profile": "EAGER_PROFILE=BASELINE"
+  },
+  "nuScenes": {
+    "fixed_params": {
+      "chi2_gate": 7.815,
+      "compensate_ego": false,
+      "det_scores": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dist_2d_max": 50.0,
+      "first_matching_method": "maha_hybrid",
+      "fusion_iou_threshold": [
+        0.0,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.01,
+        0.3
+      ],
+      "fusion_mode": "bbox",
+      "iou_3d_threshold": 0.1,
+      "is_angular": false,
+      "leftover_matching_thres": 0.5,
+      "maha_lambda": 0.6,
+      "maha_lambda_per_class": {
+        "1": 0.6,
+        "2": 0.75
+      },
+      "maha_use_bev_iou": true,
+      "max_age_2d": [
+        0,
+        2,
+        3,
+        1,
+        3,
+        3,
+        2,
+        2
+      ],
+      "max_ages": [
+        0,
+        3,
+        3,
+        5,
+        5,
+        5,
+        7,
+        5
+      ],
+      "min_hits": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "second_matching_method": "iou",
+      "seg_scores": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "thresholds_per_class": {},
+      "use_hungarian": true
+    },
+    "profile": "NUSC_PROFILE=baseline",
+    "rolling_extension": {
+      "history_rule": "Ordered 16-scene window over the fixed training scenes followed by preceding validation scenes.",
+      "training_scenes": [
+        "scene-0001",
+        "scene-0002",
+        "scene-0004",
+        "scene-0005",
+        "scene-0006",
+        "scene-0007",
+        "scene-0008",
+        "scene-0009",
+        "scene-0010",
+        "scene-0011",
+        "scene-0019",
+        "scene-0020",
+        "scene-0021",
+        "scene-0022",
+        "scene-0023",
+        "scene-0024"
+      ],
+      "validation_targets": [
+        "scene-0092",
+        "scene-0093",
+        "scene-0094",
+        "scene-0095",
+        "scene-0096",
+        "scene-0097",
+        "scene-0098",
+        "scene-0099",
+        "scene-0100",
+        "scene-0101"
+      ]
+    }
+  },
+  "protocol": {
+    "initial_threshold": 7.815,
+    "method": "AMGS rolling-history threshold selection",
+    "objective": {
+      "alpha": 0.05,
+      "beta": 0.05,
+      "fps_reference": 25.0
+    },
+    "search_range": [
+      0.352,
+      11.345
+    ],
+    "startup_trials_including_warm_start": 3,
+    "tpe_seed": 42,
+    "trials_per_target": 15
+  },
+  "tracking_environment": {
+    "numpy": "1.21.6",
+    "optuna": "4.0.0",
+    "python": "3.7.16"
+  }
+}
