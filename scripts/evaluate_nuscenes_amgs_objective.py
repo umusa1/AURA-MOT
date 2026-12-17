@@ -6,8 +6,8 @@ submission and detection caches are reset before each candidate, outside FPS.
 """
 import os as _os
 _SCRIPT_DIR = _os.path.dirname(_os.path.abspath(__file__))
-_RELEASE_ROOT = _os.path.abspath(_os.path.join(_SCRIPT_DIR, "..", ".."))
-_TRACKER_ROOT = _os.path.join(_RELEASE_ROOT, "code", "portable", "AURA-MOT")
+_RELEASE_ROOT = _os.path.abspath(_os.path.join(_SCRIPT_DIR, ".."))
+_TRACKER_ROOT = _os.path.join(_RELEASE_ROOT, "src", "aura_mot")
 _OUTPUT_ROOT = _os.path.join(_RELEASE_ROOT, "outputs")
 
 import argparse

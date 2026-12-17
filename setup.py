@@ -5,7 +5,7 @@ this setup targets tracking with the precomputed detector outputs in this releas
 """
 from setuptools import find_packages, setup
 
-SOURCE_ROOT = "code/portable/AURA-MOT"
+SOURCE_ROOT = "src/aura_mot"
 
 setup(
     name="aura-mot",

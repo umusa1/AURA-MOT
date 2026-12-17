@@ -2,8 +2,8 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-RELEASE_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
-TRACKER_ROOT="${AURA_MOT_TRACKER_ROOT:-$RELEASE_ROOT/code/portable/AURA-MOT}"
+RELEASE_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+TRACKER_ROOT="${AURA_MOT_TRACKER_ROOT:-$RELEASE_ROOT/src/aura_mot}"
 FIXED_RUNNER="$SCRIPT_DIR/run_fixed_gate_tracking.py"
 DROPOUT_RUNNER="$SCRIPT_DIR/run_camera_dropout_cell.py"
 WORK_DIR="${AURA_MOT_KITTI_RUN_WORK_DIR:-$RELEASE_ROOT/outputs/workspace/kitti}"
