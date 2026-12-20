@@ -102,6 +102,8 @@ python scripts/run_nuscenes_rolling_amgs.py \
 
 AMGS uses 15 trials per target, seed 42, a warm start of 7.815, and a search interval of [0.352, 11.345]. Ordered histories are listed in `manifests/nuscenes_rolling_protocol.csv`.
 
+For a shorter rolling run, pass a smaller `--history-length` and an explicit target list. For example, `--history-length 5 --targets scene-0092,scene-0093` uses scenes 0020–0024 for target 0092, then scenes 0021–0024 and 0092 for target 0093. The default history length remains 16.
+
 ### Camera-detection dropout
 
 The KITTI dropout scripts are `scripts/run_camera_dropout_grid.sh` and `scripts/evaluate_camera_dropout_pooled.py`. Use the score cutoff of 0.00 for the manuscript evaluation. Check the scripts’ `--help` output for required run paths.

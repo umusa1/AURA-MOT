@@ -1,7 +1,8 @@
-"""AURA-MOT nuScenes rolling 16-scene AMGS for nuScenes.
+"""AURA-MOT nuScenes rolling-history AMGS.
 
-Runs isolated from N0/N2. The first validation target uses the fixed 16-scene
-training history; each later target shifts that history forward by one scene.
+Runs isolated from N0/N2. By default the first validation target uses the
+fixed 16-scene training history; each later target shifts that history forward
+by one scene. ``--history-length`` can select a shorter ordered history.
 Training-scene calibration uses the official train annotations; validation
 targets are evaluated only after their threshold has been selected.
 
@@ -29,7 +30,7 @@ import time
 import tempfile
 
 
-VERSION = "AURA-MOT nuScenes-EXT10"
+VERSION = "AURA-MOT nuScenes rolling AMGS"
 TRAIN_SCENES = (
     "scene-0001", "scene-0002", "scene-0004", "scene-0005",
     "scene-0006", "scene-0007", "scene-0008", "scene-0009",
@@ -93,11 +94,11 @@ def import_file(name, path):
     return module
 
 
-def rolling_history(target):
+def rolling_history(target, history_length=16):
     index = ORDERED_SCENES.index(target)
-    if index < len(TRAIN_SCENES):
+    if index < len(TRAIN_SCENES) or history_length < 1 or index < history_length:
         raise ValueError("Target must be a validation scene")
-    return list(ORDERED_SCENES[index - 16:index])
+    return list(ORDERED_SCENES[index - history_length:index])
 
 
 def install_split_aware_evaluator(helper):
@@ -199,8 +200,12 @@ def main():
     parser.add_argument("--objective-helper", default=_os.path.join(_SCRIPT_DIR, "evaluate_nuscenes_amgs_objective.py"))
     parser.add_argument("--baseline", default=_os.getenv("AURA_MOT_NUSCENES_FIXED_BASELINE_DIR", _os.path.join(_OUTPUT_ROOT, "nuscenes_fixed_baseline")))
     parser.add_argument("--targets", default="scene-0097,scene-0098,scene-0099,scene-0100,scene-0101")
+    parser.add_argument("--history-length", type=int, default=16,
+                        help="number of preceding ordered scenes used for each target (default: 16)")
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
+    if args.history_length < 1 or args.history_length > len(TRAIN_SCENES):
+        parser.error("--history-length must be between 1 and {}".format(len(TRAIN_SCENES)))
     if os.environ.get("SPLIT_NAME") != "val" or os.environ.get("NUSC_PROFILE") != "baseline":
         parser.error("Run with SPLIT_NAME=val NUSC_PROFILE=baseline")
     root, output, baseline = (Path(p).resolve() for p in
@@ -279,8 +284,11 @@ def main():
     centerpoint_json = Path(input_utils.DETECTIONS_CENTER_POINT_NUSCENES) / "val.json"
     run_manifest = {
         "version": VERSION, "mode": args.mode,
-        "train_scenes": list(TRAIN_SCENES), "validation_targets": list(VAL_SCENES),
-        "rolling_rule": "ordered 16-scene window over the 16 fixed training scenes followed by preceding validation scenes",
+        "train_scenes": list(TRAIN_SCENES),
+        "available_validation_scenes": list(VAL_SCENES),
+        "validation_targets": [s for s in active_targets if s in VAL_SCENES],
+        "history_length": args.history_length,
+        "rolling_rule": "ordered {}-scene window over the declared training scenes followed by preceding validation scenes".format(args.history_length),
         "trials": TRIALS, "startup_trials": STARTUP_TRIALS, "seed": SEED,
         "objective_weights": {"alpha": ALPHA, "beta": BETA, "fps_ref": FPS_REF},
         "gate": {"warm_start": TAU0, "bounds": [TAU_MIN, TAU_MAX]},
@@ -387,7 +395,7 @@ def main():
     optuna.logging.set_verbosity(optuna.logging.WARNING)
     all_selections, all_evaluations = [], []
     for target in active_targets:
-        history = rolling_history(target)
+        history = rolling_history(target, args.history_length)
         fold_dir = output / target
         fold_dir.mkdir(parents=True, exist_ok=False)
         trials = []
